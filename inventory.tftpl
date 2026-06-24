@@ -1,0 +1,16 @@
+[control_plane]
+kube-1 ansible_host=${kube1_ip} ansible_user=ubuntu ansible_ssh_private_key_file=~/Desktop/kubequest-key.pem
+
+[workers]
+kube-2 ansible_host=${kube2_ip} ansible_user=ubuntu ansible_ssh_private_key_file=~/Desktop/kubequest-key.pem
+
+[ingress_nodes]
+ingress ansible_host=${ingress_ip} ansible_user=ubuntu ansible_ssh_private_key_file=~/Desktop/kubequest-key.pem
+
+[monitoring_nodes]
+monitoring ansible_host=${monitoring_ip} ansible_user=ubuntu ansible_ssh_private_key_file=~/Desktop/kubequest-key.pem
+
+[all:vars]
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+k3s_master_private_ip=${kube1_priv_ip}
+ansible_python_interpreter=/usr/bin/python3.11
